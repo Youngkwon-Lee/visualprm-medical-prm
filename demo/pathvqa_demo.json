@@ -1,0 +1,579 @@
+{
+ "source": "pathvqa_visualprm_style_vlm100_step_level.jsonl",
+ "note": "Projection of a real rollout file; MC scores are rollout_success / rollout_total.",
+ "cases": [
+  {
+   "id": "pathvqa_000008",
+   "dataset": "PathVQA",
+   "case_type": "Pathology",
+   "modality": "H&E",
+   "question": "is edema present?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "gold": 1,
+   "gold_letter": "B",
+   "solutions": [
+    {
+     "final_answer_index": 0,
+     "final_answer_letter": "A",
+     "final_answer_correct": false,
+     "solution_expected_accuracy": 0.0,
+     "solution_label": "-",
+     "steps": [
+      {
+       "title": "Examine the image for signs of edema",
+       "text": "Edema is characterized by the presence of excess fluid in tissues, which can appear as areas of increased pinkness or swelling on histological sections."
+      },
+      {
+       "title": "Identify areas of increased pinkness",
+       "text": "In this image, there are areas with a more intense pink coloration compared to the surrounding tissue, suggesting the presence of fluid."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Examine the image for signs of edema",
+       "text": "Edema is characterized by the presence of excess fluid in tissues, which can appear as areas of increased pinkness or swelling on histological sections.",
+       "success": 3,
+       "total": 4,
+       "mc_score": 0.75,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Identify areas of increased pinkness",
+       "text": "In this image, there are areas with a more intense pink coloration compared to the surrounding tissue, suggesting the presence of fluid.",
+       "success": 0,
+       "total": 4,
+       "mc_score": 0.0,
+       "label": "-"
+      }
+     ]
+    },
+    {
+     "final_answer_index": 1,
+     "final_answer_letter": "B",
+     "final_answer_correct": true,
+     "solution_expected_accuracy": 1.0,
+     "solution_label": "+",
+     "steps": [
+      {
+       "title": "Reviewing Histological Features",
+       "text": "Edema is characterized by the presence of excessive fluid in tissues, which can appear as a swelling and often shows up on histological sections."
+      },
+      {
+       "title": "Observing the Image",
+       "text": "In the provided image, there is no visible swelling or increased space occupied by fluid in the tissue sections. The cells and connective tissue appear intact without signs of excess fluid accumulation."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Reviewing Histological Features",
+       "text": "Edema is characterized by the presence of excessive fluid in tissues, which can appear as a swelling and often shows up on histological sections.",
+       "success": 0,
+       "total": 4,
+       "mc_score": 0.0,
+       "label": "-"
+      },
+      {
+       "step_index": 2,
+       "title": "Observing the Image",
+       "text": "In the provided image, there is no visible swelling or increased space occupied by fluid in the tissue sections. The cells and connective tissue appear intact without signs of excess fluid accumulation.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pathvqa_000011",
+   "dataset": "PathVQA",
+   "case_type": "Pathology",
+   "modality": "H&E",
+   "question": "is endoscopic view of a longitudinally-oriented mallory-weiss characterized by nests of closely packed glands?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "gold": 1,
+   "gold_letter": "B",
+   "solutions": [
+    {
+     "final_answer_index": 1,
+     "final_answer_letter": "B",
+     "final_answer_correct": true,
+     "solution_expected_accuracy": 1.0,
+     "solution_label": "+",
+     "steps": [
+      {
+       "title": "Examine the Image",
+       "text": "The image shows a histological section with glandular structures. The glands appear to be arranged in a pattern consistent with a longitudinal orientation."
+      },
+      {
+       "title": "Compare with Mallory-Weiss Syndrome",
+       "text": "Mallory-Weiss syndrome typically presents with longitudinal tears in the esophageal mucosa, which is not visible in this image. The image does show nests of closely packed glands, which is characteristic of certain types of pathology but not specifically of Mallory-Weiss syndrome."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Examine the Image",
+       "text": "The image shows a histological section with glandular structures. The glands appear to be arranged in a pattern consistent with a longitudinal orientation.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Compare with Mallory-Weiss Syndrome",
+       "text": "Mallory-Weiss syndrome typically presents with longitudinal tears in the esophageal mucosa, which is not visible in this image. The image does show nests of closely packed glands, which is characteristic of certain types of pathology but not specifically of Mallory-Weiss syndrome.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      }
+     ]
+    },
+    {
+     "final_answer_index": 0,
+     "final_answer_letter": "A",
+     "final_answer_correct": false,
+     "solution_expected_accuracy": 0.0,
+     "solution_label": "-",
+     "steps": [
+      {
+       "title": "Analyze Image Structure",
+       "text": "The image shows a histological section with glandular structures that appear to be closely packed. These are consistent with the characteristics of Mallory-Weiss lesions."
+      },
+      {
+       "title": "Compare with Known Lesions",
+       "text": "Mallory-Weiss lesions are known to exhibit nests of closely packed glands, which matches the observed pattern in the image."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Analyze Image Structure",
+       "text": "The image shows a histological section with glandular structures that appear to be closely packed. These are consistent with the characteristics of Mallory-Weiss lesions.",
+       "success": 2,
+       "total": 4,
+       "mc_score": 0.5,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Compare with Known Lesions",
+       "text": "Mallory-Weiss lesions are known to exhibit nests of closely packed glands, which matches the observed pattern in the image.",
+       "success": 0,
+       "total": 4,
+       "mc_score": 0.0,
+       "label": "-"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pathvqa_000022",
+   "dataset": "PathVQA",
+   "case_type": "Pathology",
+   "modality": "H&E",
+   "question": "does this image show typical excellent pinworm?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "gold": 0,
+   "gold_letter": "A",
+   "solutions": [
+    {
+     "final_answer_index": 0,
+     "final_answer_letter": "A",
+     "final_answer_correct": true,
+     "solution_expected_accuracy": 0.75,
+     "solution_label": "+",
+     "steps": [
+      {
+       "title": "Examine the Image",
+       "text": "The image shows a histological section with structures resembling ova (eggs) within a tissue context. Pinworm eggs are typically oval and have a characteristic appearance."
+      },
+      {
+       "title": "Compare with Known Characteristics",
+       "text": "The ova in the image appear to be oval and are located within a tissue structure, which aligns with the typical location and appearance of pinworm eggs."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Examine the Image",
+       "text": "The image shows a histological section with structures resembling ova (eggs) within a tissue context. Pinworm eggs are typically oval and have a characteristic appearance.",
+       "success": 3,
+       "total": 4,
+       "mc_score": 0.75,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Compare with Known Characteristics",
+       "text": "The ova in the image appear to be oval and are located within a tissue structure, which aligns with the typical location and appearance of pinworm eggs.",
+       "success": 3,
+       "total": 4,
+       "mc_score": 0.75,
+       "label": "+"
+      }
+     ]
+    },
+    {
+     "final_answer_index": 1,
+     "final_answer_letter": "B",
+     "final_answer_correct": false,
+     "solution_expected_accuracy": 0.0,
+     "solution_label": "-",
+     "steps": [
+      {
+       "title": "Identify Pathological Finding",
+       "text": "The image shows a tissue section with numerous round structures, which appear to be ova of parasitic eggs."
+      },
+      {
+       "title": "Compare with Known Characteristics of Pinworm Ova",
+       "text": "Pinworm ova are typically oval-shaped and can vary in size but often range from 50-70 microns in length. The ova have a characteristic appearance under microscopy, often with a distinct thick shell and a small pointed end (operculum)."
+      },
+      {
+       "title": "Assess the Image",
+       "text": "The ova seen in the image do not exhibit the typical morphology of pinworm ova. They lack the distinct thick shell and pointed end. Additionally, they appear to be smaller and less defined than what would be expected for pinworm ova."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Identify Pathological Finding",
+       "text": "The image shows a tissue section with numerous round structures, which appear to be ova of parasitic eggs.",
+       "success": 2,
+       "total": 4,
+       "mc_score": 0.5,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Compare with Known Characteristics of Pinworm Ova",
+       "text": "Pinworm ova are typically oval-shaped and can vary in size but often range from 50-70 microns in length. The ova have a characteristic appearance under microscopy, often with a distinct thick shell and a small pointed end (operculum).",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      },
+      {
+       "step_index": 3,
+       "title": "Assess the Image",
+       "text": "The ova seen in the image do not exhibit the typical morphology of pinworm ova. They lack the distinct thick shell and pointed end. Additionally, they appear to be smaller and less defined than what would be expected for pinworm ova.",
+       "success": 0,
+       "total": 4,
+       "mc_score": 0.0,
+       "label": "-"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pathvqa_000023",
+   "dataset": "PathVQA",
+   "case_type": "Pathology",
+   "modality": "H&E",
+   "question": "does acid show typical excellent pinworm?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "gold": 1,
+   "gold_letter": "B",
+   "solutions": [
+    {
+     "final_answer_index": 0,
+     "final_answer_letter": "A",
+     "final_answer_correct": false,
+     "solution_expected_accuracy": 0.5,
+     "solution_label": "+",
+     "steps": [
+      {
+       "title": "Examine the Image",
+       "text": "The image shows a histological section with structures resembling ova or eggs, which could be indicative of parasitic infection."
+      },
+      {
+       "title": "Identify the Parasite",
+       "text": "The structures appear to have a characteristic shape and location within the tissue, which is consistent with the appearance of pinworm ova."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Examine the Image",
+       "text": "The image shows a histological section with structures resembling ova or eggs, which could be indicative of parasitic infection.",
+       "success": 1,
+       "total": 4,
+       "mc_score": 0.25,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Identify the Parasite",
+       "text": "The structures appear to have a characteristic shape and location within the tissue, which is consistent with the appearance of pinworm ova.",
+       "success": 2,
+       "total": 4,
+       "mc_score": 0.5,
+       "label": "+"
+      }
+     ]
+    },
+    {
+     "final_answer_index": 1,
+     "final_answer_letter": "B",
+     "final_answer_correct": true,
+     "solution_expected_accuracy": 1.0,
+     "solution_label": "+",
+     "steps": [
+      {
+       "title": "Identify the Structure",
+       "text": "The image shows a histological section with cells that appear to be from a parasitic infection."
+      },
+      {
+       "title": "Assess the Features",
+       "text": "The structures within the cells resemble those of roundworms, which are known to cause infections like ascariasis."
+      },
+      {
+       "title": "Compare with Known Parasites",
+       "text": "Pinworms are typically identified by their egg capsules, which are not visible in this image."
+      },
+      {
+       "title": "Conclusion",
+       "text": "Given the lack of visible egg capsules characteristic of pinworms, this sample does not exhibit typical features of a pinworm infection."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Identify the Structure",
+       "text": "The image shows a histological section with cells that appear to be from a parasitic infection.",
+       "success": 1,
+       "total": 4,
+       "mc_score": 0.25,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Assess the Features",
+       "text": "The structures within the cells resemble those of roundworms, which are known to cause infections like ascariasis.",
+       "success": 2,
+       "total": 4,
+       "mc_score": 0.5,
+       "label": "+"
+      },
+      {
+       "step_index": 3,
+       "title": "Compare with Known Parasites",
+       "text": "Pinworms are typically identified by their egg capsules, which are not visible in this image.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      },
+      {
+       "step_index": 4,
+       "title": "Conclusion",
+       "text": "Given the lack of visible egg capsules characteristic of pinworms, this sample does not exhibit typical features of a pinworm infection.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pathvqa_000025",
+   "dataset": "PathVQA",
+   "case_type": "Pathology",
+   "modality": "H&E",
+   "question": "is myocardium present?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "gold": 1,
+   "gold_letter": "B",
+   "solutions": [
+    {
+     "final_answer_index": 1,
+     "final_answer_letter": "B",
+     "final_answer_correct": true,
+     "solution_expected_accuracy": 1.0,
+     "solution_label": "+",
+     "steps": [
+      {
+       "title": "Examine the tissue structure",
+       "text": "The image shows a cross-section of tissue with distinct cell structures and a layer resembling the epithelium on top."
+      },
+      {
+       "title": "Identify the presence of myocardium",
+       "text": "Myocardium is the muscle tissue of the heart, typically characterized by a specific arrangement of cells and fibers. The observed tissue lacks the typical features of myocardium such as a distinct fiber pattern and the presence of cardiac muscle cells."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Examine the tissue structure",
+       "text": "The image shows a cross-section of tissue with distinct cell structures and a layer resembling the epithelium on top.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Identify the presence of myocardium",
+       "text": "Myocardium is the muscle tissue of the heart, typically characterized by a specific arrangement of cells and fibers. The observed tissue lacks the typical features of myocardium such as a distinct fiber pattern and the presence of cardiac muscle cells.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      }
+     ]
+    },
+    {
+     "final_answer_index": 0,
+     "final_answer_letter": "A",
+     "final_answer_correct": false,
+     "solution_expected_accuracy": 0.0,
+     "solution_label": "-",
+     "steps": [
+      {
+       "title": "Examine the Image",
+       "text": "The image appears to be a histological section with structures resembling cardiac muscle cells, which are typically found in the myocardium."
+      },
+      {
+       "title": "Identify Key Features",
+       "text": "The presence of elongated, cylindrical structures with cross-striations and a central dark area indicative of myofibrils are characteristic features of cardiac muscle cells."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Examine the Image",
+       "text": "The image appears to be a histological section with structures resembling cardiac muscle cells, which are typically found in the myocardium.",
+       "success": 0,
+       "total": 4,
+       "mc_score": 0.0,
+       "label": "-"
+      },
+      {
+       "step_index": 2,
+       "title": "Identify Key Features",
+       "text": "The presence of elongated, cylindrical structures with cross-striations and a central dark area indicative of myofibrils are characteristic features of cardiac muscle cells.",
+       "success": 0,
+       "total": 4,
+       "mc_score": 0.0,
+       "label": "-"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pathvqa_000033",
+   "dataset": "PathVQA",
+   "case_type": "Pathology",
+   "modality": "H&E",
+   "question": "is a binucleate reed-sternberg cell with large, inclusion-like nucleoli and abundant cytoplasm seen as glandular crowding and cellular atypia?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "gold": 1,
+   "gold_letter": "B",
+   "solutions": [
+    {
+     "final_answer_index": 1,
+     "final_answer_letter": "B",
+     "final_answer_correct": true,
+     "solution_expected_accuracy": 1.0,
+     "solution_label": "+",
+     "steps": [
+      {
+       "title": "Examine the Image",
+       "text": "The image shows a tissue section with a dense cellular infiltrate. There are no distinct Reed-Sternberg cells visible, which typically have large, binucleated nuclei with prominent nucleoli."
+      },
+      {
+       "title": "Assess for Glandular Crowding and Cellular Atypia",
+       "text": "The image demonstrates glandular structures with some cellular crowding but does not show significant cellular atypia. The nuclei appear uniform without the characteristic features of Reed-Sternberg cells."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Examine the Image",
+       "text": "The image shows a tissue section with a dense cellular infiltrate. There are no distinct Reed-Sternberg cells visible, which typically have large, binucleated nuclei with prominent nucleoli.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      },
+      {
+       "step_index": 2,
+       "title": "Assess for Glandular Crowding and Cellular Atypia",
+       "text": "The image demonstrates glandular structures with some cellular crowding but does not show significant cellular atypia. The nuclei appear uniform without the characteristic features of Reed-Sternberg cells.",
+       "success": 4,
+       "total": 4,
+       "mc_score": 1.0,
+       "label": "+"
+      }
+     ]
+    },
+    {
+     "final_answer_index": 0,
+     "final_answer_letter": "A",
+     "final_answer_correct": false,
+     "solution_expected_accuracy": 0.5,
+     "solution_label": "+",
+     "steps": [
+      {
+       "title": "Observation of Cell Morphology",
+       "text": "The image shows cells with large nuclei and prominent nucleoli, which is characteristic of Reed-Sternberg (RS) cells. These cells typically have binucleation, a large amount of cytoplasm, and large, inclusion-like nucleoli."
+      },
+      {
+       "title": "Assessment of Tumor Features",
+       "text": "The presence of RS cells in a context of glandular crowding and cellular atypia is indicative of certain types of non-Hodgkin's lymphoma, particularly those involving the B-cell lineage such as Burkitt's lymphoma. However, without additional information on the context or location, a definitive diagnosis cannot be made solely based on morphology."
+      }
+     ],
+     "step_results": [
+      {
+       "step_index": 1,
+       "title": "Observation of Cell Morphology",
+       "text": "The image shows cells with large nuclei and prominent nucleoli, which is characteristic of Reed-Sternberg (RS) cells. These cells typically have binucleation, a large amount of cytoplasm, and large, inclusion-like nucleoli.",
+       "success": 0,
+       "total": 4,
+       "mc_score": 0.0,
+       "label": "-"
+      },
+      {
+       "step_index": 2,
+       "title": "Assessment of Tumor Features",
+       "text": "The presence of RS cells in a context of glandular crowding and cellular atypia is indicative of certain types of non-Hodgkin's lymphoma, particularly those involving the B-cell lineage such as Burkitt's lymphoma. However, without additional information on the context or location, a definitive diagnosis cannot be made solely based on morphology.",
+       "success": 2,
+       "total": 4,
+       "mc_score": 0.5,
+       "label": "+"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

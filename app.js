@@ -1995,25 +1995,43 @@ initP0();
 const __liveGenSols = genSols;
 const __liveRunMC = runMC;
 
+// Each dataset lists candidate demo payloads, tried in order. The bundled one is a
+// projection of a real rollout file (see build_demo_payload.py and demo/README.md).
 const DEMO_RESULT_SOURCES = {
-  pathvqa: 'pathvqa_test_results_onecase_4s_16k.json',
-  vqarad: 'vqarad_test_results_midcheck_2c_2s_4k.json',
-  omnimedvqa: 'omnimedvqa_test_results_midcheck4_2c_2s_4k.json',
-  pmcvqa: 'pmcvqa_test_results_midcheck_2c_2s_4k.json',
+  pathvqa: ['demo/pathvqa_demo.json', 'pathvqa_test_results_onecase_4s_16k.json'],
+  vqarad: ['vqarad_test_results_midcheck_2c_2s_4k.json'],
+  omnimedvqa: ['omnimedvqa_test_results_midcheck4_2c_2s_4k.json'],
+  pmcvqa: ['pmcvqa_test_results_midcheck_2c_2s_4k.json'],
 };
 
 const demoCache = {};
 
 async function fetchDemoPayload(dataset){
   const key = (dataset || '').toLowerCase();
-  const file = DEMO_RESULT_SOURCES[key];
-  if(!file) throw new Error(`No demo result file is configured for dataset "${dataset}".`);
+  const files = DEMO_RESULT_SOURCES[key];
+  if(!files || !files.length) throw new Error(`No demo result file is configured for dataset "${dataset}".`);
   if(!demoCache[key]){
-    const res = await fetch(`/${file}?t=${Date.now()}`);
-    if(!res.ok) throw new Error(`Failed to load demo file: ${file}`);
-    demoCache[key] = await res.json();
+    let lastError = null;
+    for(const file of files){
+      try{
+        const res = await fetch(`/${file}?t=${Date.now()}`);
+        if(!res.ok) throw new Error(`Failed to load demo file: ${file}`);
+        demoCache[key] = await res.json();
+        demoCache[`${key}::file`] = file;
+        break;
+      }catch(err){
+        lastError = err;
+      }
+    }
+    if(!demoCache[key]){
+      throw lastError || new Error(`No demo data could be loaded for dataset "${dataset}".`);
+    }
   }
   return demoCache[key];
+}
+
+function demoSourceLabel(datasetKey){
+  return demoCache[`${datasetKey}::file`] || (DEMO_RESULT_SOURCES[datasetKey] || ['(unknown)'])[0];
 }
 
 async function loadDemoCaseForCurrentSelection(){
@@ -2056,7 +2074,7 @@ async function loadDemoCaseForCurrentSelection(){
       k: stepResult.total,
       score: stepResult.mc_score,
       label: stepResult.label,
-      rationale: `Demo result loaded from ${DEMO_RESULT_SOURCES[datasetKey]}.`,
+      rationale: `Demo result loaded from ${demoSourceLabel(datasetKey)}.`,
       mode: 'demo',
     }))
   );
@@ -2067,7 +2085,7 @@ async function loadDemoCaseForCurrentSelection(){
   const goldLetter = typeof demoCase.gold === 'number' ? 'ABCD'[demoCase.gold] : gold;
   document.getElementById('solOut').style.display = 'block';
   document.getElementById('solMeta').textContent = `${sols.length} demo solutions. Gold answer: ${goldLetter}`;
-  document.getElementById('genSt').textContent = `Loaded demo result from ${DEMO_RESULT_SOURCES[datasetKey]}`;
+  document.getElementById('genSt').textContent = `Loaded demo result from ${demoSourceLabel(datasetKey)}`;
   renderSolutionStageTabs('solTabs');
   showSolBody(0);
   document.getElementById('btn12').disabled = false;
