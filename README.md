@@ -171,7 +171,7 @@ Request/response contract: [`PRM_INTEGRATION_SPEC.md`](PRM_INTEGRATION_SPEC.md).
 - Research prototype, not a clinical tool. Nothing here is validated for diagnosis or triage, and no released number claims clinical safety.
 - MC scores are rollout frequencies, not physician judgments. They inherit the generator's bias and the dataset's gold-answer noise.
 - Committed runs are small (tens to ~100 cases, `k = 4` to `16`) and single-model. Do not report them as benchmark results.
-- The UI and backend were developed on Windows/PowerShell and Linux/RunPod; the shell snippets above cover both, but the `.ps1` helpers are Windows-only.
+- The UI and backend were developed on Windows/PowerShell and Linux/RunPod; the shell snippets above cover both. The `.ps1` helpers are Windows-only and still contain the author's local Python path and working directory, so edit those two values (or use the commands above) before running them.
 
 ## License
 
