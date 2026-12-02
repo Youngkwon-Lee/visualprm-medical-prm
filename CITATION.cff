@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, cite the repository."
+title: "Medical PRM Pipeline: step-level process-reward data from medical VQA"
+authors:
+  - family-names: Lee
+    given-names: Youngkwon
+version: 0.1.0
+date-released: 2026-03-19
+repository-code: "https://github.com/Youngkwon-Lee/visualprm-medical-prm"
+license: MIT
+type: software
